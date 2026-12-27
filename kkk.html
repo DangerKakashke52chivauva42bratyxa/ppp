@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+    <title>Мої покупки</title>
+</head>
+<body>
+
+    <h2>🛒 Мій список покупок</h2>
+
+    <input id="product" placeholder="Введіть назву товару">
+
+    <button onclick="addProduct()">Додати товар</button>
+
+    <p id="result"></p>
+
+    <script>
+        Telegram.WebApp.ready();
+
+        function addProduct() {
+            let product = document.getElementById("product").value;
+
+            if (product.trim() === "") {
+                document.getElementById("result").innerText =
+                    "Будь ласка, введіть назву товару!";
+                return;
+            }
+
+            document.getElementById("result").innerText =
+                "✅ Товар додано: " + product;
+
+            document.getElementById("product").value = "";
+        }
+    </script>
+
+</body>
+</html>
